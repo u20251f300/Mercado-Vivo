@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo — Compra Rápida para Trabajadores</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-segment="trabajadores">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-logo" aria-label="Mercado Vivo - Inicio">
+          <span class="brand-mark" aria-hidden="true">MV</span>
+          <span class="brand-name">MERCADO VIVO</span>
+        </a>
+        <p class="brand-tagline">Tu mercado de confianza: antes, durante y después de comprar</p>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación por perfil de compra">
+        <ul>
+          <li><a href="index.html" aria-current="page">Compra Rápida</a></li>
+          <li><a href="segmento2.html">Presupuesto y Recetas</a></li>
+          <li><a href="segmento3.html">Compra Asistida</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- Visibilidad del estado del sistema -->
+    <section class="stage-section" aria-label="Progreso de tu compra">
+      <ol class="stage-tracker" id="stage-tracker">
+        <li class="stage-step is-active" data-stage="antes" aria-current="step">
+          <span class="stage-num">1</span>
+          <span class="stage-label"><strong>Antes:</strong> Planifica y filtra</span>
+        </li>
+        <li class="stage-step" data-stage="durante">
+          <span class="stage-num">2</span>
+          <span class="stage-label"><strong>Durante:</strong> Canasta y horario</span>
+        </li>
+        <li class="stage-step" data-stage="despues">
+          <span class="stage-num">3</span>
+          <span class="stage-label"><strong>Después:</strong> Estado y recompra</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- Avisos dinámicos accesibles -->
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <span id="status-message"></span>
+      <button type="button" id="undo-btn" class="btn btn-secondary btn-sm" hidden>Deshacer</button>
+    </div>
+
+    <section class="hero-card">
+      <h1>Optimiza tu tiempo al salir del trabajo</h1>
+      <p>Arma tu pedido en minutos, programa tu horario de recojo al paso o envío, y sigue la preparación en tiempo real sin hacer filas.</p>
+    </section>
+
+    <!-- ETAPA 1: ANTES (Listas guardadas + Clasificación múltiple) -->
+    <section class="panel" aria-labelledby="titulo-antes">
+      <h2 id="titulo-antes">1. Antes de comprar: Listas rápidas y búsqueda</h2>
+
+      <div class="quick-lists" aria-label="Listas guardadas frecuentes">
+        <p class="section-hint">Carga una lista guardada en un clic:</p>
+        <div class="chip-group">
+          <button type="button" class="btn btn-outline quick-list-btn" data-list="cenas15">Cenas en 15 min (3 prod.)</button>
+          <button type="button" class="btn btn-outline quick-list-btn" data-list="despensa">Despensa Exprés (4 prod.)</button>
+          <button type="button" class="btn btn-outline quick-list-btn" data-list="oficina">Frutas para la Oficina (2 prod.)</button>
+        </div>
+      </div>
+
+      <form class="filter-bar" id="filter-form" aria-label="Filtrar productos por múltiples criterios">
+        <div class="form-group">
+          <label for="buscar-producto">Buscar producto</label>
+          <input type="search" id="buscar-producto" name="buscar" placeholder="Ej. palta, pollo, ensalada...">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-categoria">Puesto / Categoría</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="todas">Todos los puestos</option>
+            <option value="verduras">Verduras listas</option>
+            <option value="frutas">Frutas frescas</option>
+            <option value="proteinas">Carnes y proteínas</option>
+            <option value="abarrotes">Abarrotes básicos</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-tiempo">Tiempo de preparación</label>
+          <select id="filtro-tiempo" name="tiempo">
+            <option value="todos">Cualquier tiempo</option>
+            <option value="0">Listo para comer (0 min)</option>
+            <option value="15">Rápido (hasta 15 min)</option>
+            <option value="30">Normal (hasta 30 min)</option>
+          </select>
+        </div>
+
+        <div class="form-group form-actions-end">
+          <button type="button" id="limpiar-filtros" class="btn btn-secondary">Limpiar filtros</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ETAPA 2: DURANTE (Catálogo + Canasta con prevención de errores) -->
+    <div class="workspace-grid">
+      <section class="catalog-section" aria-labelledby="titulo-catalogo">
+        <div class="section-header-row">
+          <h2 id="titulo-catalogo">2. Elige tus productos frescos</h2>
+          <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <aside class="cart-panel panel" aria-labelledby="titulo-canasta">
+        <h2 id="titulo-canasta">Tu canasta rápida</h2>
+
+        <ul id="cart-list" class="cart-list" aria-label="Productos en tu canasta"></ul>
+        <p id="cart-empty-msg" class="muted-text">Tu canasta está vacía. Agrega productos o carga una lista guardada.</p>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Total estimado:</span>
+            <strong id="cart-total">S/ 0.00</strong>
+          </div>
+          <button type="button" id="clear-cart-btn" class="btn btn-danger-outline btn-sm" hidden>Vaciar canasta</button>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <fieldset>
+            <legend>¿Cómo prefieres recibir tu pedido?</legend>
+            <div class="radio-group">
+              <label class="radio-option" for="entrega-recojo">
+                <input type="radio" id="entrega-recojo" name="modalidad" value="Recojo al paso en puerta" checked>
+                <span>Recojo al paso (sin bajar del auto/bici)</span>
+              </label>
+              <label class="radio-option" for="entrega-delivery">
+                <input type="radio" id="entrega-delivery" name="modalidad" value="Envío programado a domicilio">
+                <span>Delivery programado (+ S/ 4.00)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="horario-entrega">Horario de recojo o entrega</label>
+            <select id="horario-entrega" name="horario" required>
+              <option value="">Selecciona un horario</option>
+              <option value="19:30 - 20:00">Hoy 19:30 - 20:00</option>
+              <option value="20:00 - 20:30">Hoy 20:00 - 20:30</option>
+              <option value="20:30 - 21:00">Hoy 20:30 - 21:00</option>
+            </select>
+            <span id="horario-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <div class="form-group">
+            <label for="nombre-comprador">Tu nombre para el pedido</label>
+            <input type="text" id="nombre-comprador" name="nombre" required placeholder="Ej. Carla Mendoza" autocomplete="name">
+            <span id="nombre-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="checkout-btn">Confirmar pedido rápido</button>
+        </form>
+      </aside>
+    </div>
+
+    <!-- ETAPA 3: DESPUÉS (Seguimiento en tiempo real, recibo, evaluación y recompra) -->
+    <section id="post-purchase-section" class="panel post-purchase" aria-labelledby="titulo-despues" hidden>
+      <h2 id="titulo-despues">3. Después de tu compra: Seguimiento y recibo</h2>
+
+      <div class="order-status-box" aria-live="polite">
+        <p><strong>Estado en tiempo real:</strong> <span id="realtime-status-text">Pedido recibido en Mercado Vivo</span></p>
+        <div class="progress-track" role="progressbar" id="order-progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="33" aria-label="Avance de preparación del pedido">
+          <div class="progress-fill" id="order-progress-fill" style="width: 33%;"></div>
+        </div>
+        <button type="button" id="simulate-step-btn" class="btn btn-outline btn-sm">Actualizar estado del puesto</button>
+      </div>
+
+      <div id="receipt-details" class="receipt-box"></div>
+
+      <div class="rating-box">
+        <p id="rating-label"><strong>¿Qué tan rápida y cómoda fue tu experiencia?</strong></p>
+        <div class="rating-buttons" role="group" aria-labelledby="rating-label">
+          <button type="button" class="btn btn-outline rating-btn" data-rating="1" aria-pressed="false">1 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="2" aria-pressed="false">2 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="3" aria-pressed="false">3 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="4" aria-pressed="false">4 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="5" aria-pressed="false">5 ★</button>
+        </div>
+        <p id="rating-feedback" class="rating-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="post-actions">
+        <button type="button" id="repeat-order-btn" class="btn btn-primary">Repetir esta compra</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Asociación MERCADO VIVO</strong> — Productos frescos directo del puesto a tu mesa.</p>
+      <p>Atención al vecino: <a href="tel:+51015550190">(01) 555-0190</a> | Plataforma diseñada bajo WCAG 2.2 AA.</p>
+    </div>
+  </footer>
+
+  <!-- Diálogo accesible de confirmación (Prevención de errores) -->
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <h3 id="confirm-title">Confirmar acción</h3>
+    <p id="confirm-desc"></p>
+    <div class="dialog-actions">
+      <button type="button" id="confirm-cancel" class="btn btn-secondary">Cancelar</button>
+      <button type="button" id="confirm-accept" class="btn btn-primary">Sí, continuar</button>
+    </div>
+  </dialog>
+</body>
+</html>

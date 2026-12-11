@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo — Presupuesto y Recetas para Estudiantes</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-segment="estudiantes">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-logo" aria-label="Mercado Vivo - Inicio">
+          <span class="brand-mark" aria-hidden="true">MV</span>
+          <span class="brand-name">MERCADO VIVO</span>
+        </a>
+        <p class="brand-tagline">Tu mercado de confianza: antes, durante y después de comprar</p>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación por perfil de compra">
+        <ul>
+          <li><a href="index.html">Compra Rápida</a></li>
+          <li><a href="segmento2.html" aria-current="page">Presupuesto y Recetas</a></li>
+          <li><a href="segmento3.html">Compra Asistida</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- Visibilidad del estado del sistema -->
+    <section class="stage-section" aria-label="Progreso de tu compra">
+      <ol class="stage-tracker" id="stage-tracker">
+        <li class="stage-step is-active" data-stage="antes" aria-current="step">
+          <span class="stage-num">1</span>
+          <span class="stage-label"><strong>Antes:</strong> Define tu presupuesto</span>
+        </li>
+        <li class="stage-step" data-stage="durante">
+          <span class="stage-num">2</span>
+          <span class="stage-label"><strong>Durante:</strong> Controla tu gasto</span>
+        </li>
+        <li class="stage-step" data-stage="despues">
+          <span class="stage-num">3</span>
+          <span class="stage-label"><strong>Después:</strong> Resumen y recompra</span>
+        </li>
+      </ol>
+    </section>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <span id="status-message"></span>
+      <button type="button" id="undo-btn" class="btn btn-secondary btn-sm" hidden>Deshacer</button>
+    </div>
+
+    <section class="hero-card">
+      <h1>Come rico, sano y sin salirte de tu presupuesto</h1>
+      <p>Compra en porciones individuales para evitar desperdicios, descubre recetas económicas y controla cada sol antes de pagar.</p>
+    </section>
+
+    <!-- ETAPA 1: ANTES (Control de presupuesto + Recetas + Clasificación múltiple) -->
+    <section class="panel" aria-labelledby="titulo-presupuesto">
+      <h2 id="titulo-presupuesto">1. Antes de comprar: Control de presupuesto y recetas</h2>
+
+      <div class="budget-box">
+        <div class="form-group budget-input-group">
+          <label for="budget-limit">Mi presupuesto para hoy (S/)</label>
+          <input type="number" id="budget-limit" min="10" max="500" step="1" value="35">
+        </div>
+        <div class="budget-meter">
+          <div class="budget-stats">
+            <span>Gastado: <strong id="budget-spent">S/ 0.00</strong></span>
+            <span>Disponible: <strong id="budget-remaining">S/ 35.00</strong></span>
+          </div>
+          <div class="progress-track" role="progressbar" id="budget-progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Porcentaje del presupuesto utilizado">
+            <div class="progress-fill" id="budget-progress-fill" style="width: 0%;"></div>
+          </div>
+          <p id="budget-alert" class="field-error" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <!-- Revelación progresiva: Recetas económicas -->
+      <div class="recipes-block">
+        <h3>Recetas económicas (porción individual)</h3>
+        <div class="recipes-grid">
+          <article class="recipe-card">
+            <h4>Saltado exprés de pollo y verduras</h4>
+            <p class="recipe-meta">Costo aprox.: <strong>S/ 10.50</strong> · 15 min</p>
+            <details>
+              <summary>Ver ingredientes y pasos</summary>
+              <ul>
+                <li>Filete de pollo en tiras (200 g)</li>
+                <li>Mix de verduras picadas (1 porción)</li>
+                <li>Arroz graneado listo (1 taza)</li>
+              </ul>
+              <p>Saltea el pollo 6 min, agrega las verduras 4 min y sirve con el arroz.</p>
+            </details>
+            <button type="button" class="btn btn-outline btn-sm quick-list-btn" data-list="receta_saltado">Agregar ingredientes a mi canasta</button>
+          </article>
+
+          <article class="recipe-card">
+            <h4>Bowl proteico vegetariano</h4>
+            <p class="recipe-meta">Costo aprox.: <strong>S/ 9.00</strong> · 10 min</p>
+            <details>
+              <summary>Ver ingredientes y pasos</summary>
+              <ul>
+                <li>Lentejas cocidas listas (250 g)</li>
+                <li>Huevos de corral (4 unidades)</li>
+                <li>Palta fuerte (1 unidad)</li>
+              </ul>
+              <p>Calienta las lentejas, añade 2 huevos sancochados y media palta en cubos.</p>
+            </details>
+            <button type="button" class="btn btn-outline btn-sm quick-list-btn" data-list="receta_bowl">Agregar ingredientes a mi canasta</button>
+          </article>
+        </div>
+      </div>
+
+      <!-- Clasificación múltiple -->
+      <form class="filter-bar" id="filter-form" aria-label="Filtrar productos por precio, categoría y dieta">
+        <div class="form-group">
+          <label for="buscar-producto">Buscar producto</label>
+          <input type="search" id="buscar-producto" name="buscar" placeholder="Ej. huevos, avena, lentejas...">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-categoria">Categoría</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="todas">Todas</option>
+            <option value="verduras">Verduras</option>
+            <option value="frutas">Frutas</option>
+            <option value="proteinas">Proteínas</option>
+            <option value="abarrotes">Abarrotes</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-precio">Precio máximo</label>
+          <select id="filtro-precio" name="precio">
+            <option value="todos">Cualquier precio</option>
+            <option value="4">Hasta S/ 4.00</option>
+            <option value="7">Hasta S/ 7.00</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-dieta">Preferencia</label>
+          <select id="filtro-dieta" name="dieta">
+            <option value="todas">Todas</option>
+            <option value="vegetariano">Vegetariano</option>
+            <option value="alto-proteina">Alto en proteína</option>
+          </select>
+        </div>
+
+        <div class="form-group form-actions-end">
+          <button type="button" id="limpiar-filtros" class="btn btn-secondary">Limpiar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ETAPA 2: DURANTE -->
+    <div class="workspace-grid">
+      <section class="catalog-section" aria-labelledby="titulo-catalogo">
+        <div class="section-header-row">
+          <h2 id="titulo-catalogo">2. Porciones individuales del mercado</h2>
+          <p id="results-count" class="results-count" aria-live="polite"></p>
+        </div>
+        <div id="product-grid" class="product-grid"></div>
+      </section>
+
+      <aside class="cart-panel panel" aria-labelledby="titulo-canasta">
+        <h2 id="titulo-canasta">Tu canasta económica</h2>
+
+        <ul id="cart-list" class="cart-list" aria-label="Productos en tu canasta"></ul>
+        <p id="cart-empty-msg" class="muted-text">Aún no agregas productos. Prueba cargar una receta económica o elegir porciones sueltas.</p>
+
+        <div class="cart-summary">
+          <div class="summary-row">
+            <span>Total a pagar:</span>
+            <strong id="cart-total">S/ 0.00</strong>
+          </div>
+          <button type="button" id="clear-cart-btn" class="btn btn-danger-outline btn-sm" hidden>Vaciar canasta</button>
+        </div>
+
+        <form id="checkout-form" class="checkout-form" novalidate>
+          <fieldset>
+            <legend>Elige cómo recibir tu pedido</legend>
+            <div class="radio-group">
+              <label class="radio-option" for="entrega-recojo">
+                <input type="radio" id="entrega-recojo" name="modalidad" value="Recojo en puesto (Gratis)" checked>
+                <span>Recojo en el mercado (Gratis)</span>
+              </label>
+              <label class="radio-option" for="entrega-delivery">
+                <input type="radio" id="entrega-delivery" name="modalidad" value="Envío en bici (+ S/ 2.50)">
+                <span>Envío en bici a tu depa (+ S/ 2.50)</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group">
+            <label for="nombre-comprador">Tu nombre</label>
+            <input type="text" id="nombre-comprador" name="nombre" required placeholder="Ej. Diego Quispe" autocomplete="name">
+            <span id="nombre-error" class="field-error" aria-live="polite"></span>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block" id="checkout-btn">Finalizar compra económica</button>
+        </form>
+      </aside>
+    </div>
+
+    <!-- ETAPA 3: DESPUÉS -->
+    <section id="post-purchase-section" class="panel post-purchase" aria-labelledby="titulo-despues" hidden>
+      <h2 id="titulo-despues">3. Después de tu compra: Resumen de ahorro</h2>
+      <div id="receipt-details" class="receipt-box"></div>
+
+      <div class="rating-box">
+        <p id="rating-label"><strong>¿Los precios y porciones se ajustaron a lo que buscabas?</strong></p>
+        <div class="rating-buttons" role="group" aria-labelledby="rating-label">
+          <button type="button" class="btn btn-outline rating-btn" data-rating="1" aria-pressed="false">1 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="2" aria-pressed="false">2 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="3" aria-pressed="false">3 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="4" aria-pressed="false">4 ★</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="5" aria-pressed="false">5 ★</button>
+        </div>
+        <p id="rating-feedback" class="rating-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="post-actions">
+        <button type="button" id="repeat-order-btn" class="btn btn-primary">Repetir esta compra la próxima semana</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Asociación MERCADO VIVO</strong> — Productos frescos directo del puesto a tu mesa.</p>
+      <p>Atención al vecino: <a href="tel:+51015550190">(01) 555-0190</a> | Plataforma diseñada bajo WCAG 2.2 AA.</p>
+    </div>
+  </footer>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <h3 id="confirm-title">Confirmar acción</h3>
+    <p id="confirm-desc"></p>
+    <div class="dialog-actions">
+      <button type="button" id="confirm-cancel" class="btn btn-secondary">Cancelar</button>
+      <button type="button" id="confirm-accept" class="btn btn-primary">Sí, continuar</button>
+    </div>
+  </dialog>
+</body>
+</html>

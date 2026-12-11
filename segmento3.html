@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mercado Vivo — Compra Asistida y Clara</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-segment="mayores" class="senior-friendly">
+  <a href="#contenido-principal" class="skip-link">Saltar al contenido principal</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <a href="index.html" class="brand-logo" aria-label="Mercado Vivo - Inicio">
+          <span class="brand-mark" aria-hidden="true">MV</span>
+          <span class="brand-name">MERCADO VIVO</span>
+        </a>
+        <p class="brand-tagline">Tu mercado de confianza: antes, durante y después de comprar</p>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegación por perfil de compra">
+        <ul>
+          <li><a href="index.html">Compra Rápida</a></li>
+          <li><a href="segmento2.html">Presupuesto y Recetas</a></li>
+          <li><a href="segmento3.html" aria-current="page">Compra Asistida</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido-principal" class="container">
+    <!-- Controles inclusivos visibles y claros -->
+    <section class="panel a11y-toolbar" aria-labelledby="titulo-comodidad">
+      <h1 id="titulo-comodidad">Compra paso a paso, con calma y apoyo</h1>
+      <p>Ajusta la pantalla a tu comodidad antes de empezar. Siempre te preguntaremos antes de confirmar cualquier cambio.</p>
+
+      <div class="a11y-controls">
+        <div class="control-block" role="group" aria-label="Tamaño de letra">
+          <span class="control-label">Tamaño de letra:</span>
+          <button type="button" class="btn btn-outline font-size-btn" data-size="normal" aria-pressed="true">Normal</button>
+          <button type="button" class="btn btn-outline font-size-btn" data-size="large" aria-pressed="false">Grande</button>
+          <button type="button" class="btn btn-outline font-size-btn" data-size="xlarge" aria-pressed="false">Muy grande</button>
+        </div>
+
+        <div class="control-block">
+          <button type="button" id="toggle-contrast" class="btn btn-outline" aria-pressed="false">Alto contraste</button>
+          <button type="button" id="toggle-simple" class="btn btn-outline" aria-pressed="false">Lectura simple</button>
+        </div>
+      </div>
+
+      <!-- Soporte humano siempre visible -->
+      <div class="support-card" role="region" aria-label="Ayuda telefónica directa">
+        <div>
+          <strong>¿Prefieres que te ayudemos por teléfono?</strong>
+          <p>Llámanos gratis al <a href="tel:+51015550190" class="phone-highlight">(01) 555-0190</a> (Lunes a Domingo, 7:00 a.m. a 8:00 p.m.)</p>
+        </div>
+        <button type="button" id="request-call-btn" class="btn btn-primary">Pedir que me llamen</button>
+      </div>
+    </section>
+
+    <!-- Visibilidad del estado del sistema -->
+    <section class="stage-section" aria-label="Paso actual de tu compra">
+      <ol class="stage-tracker" id="stage-tracker">
+        <li class="stage-step is-active" data-stage="antes" aria-current="step">
+          <span class="stage-num">1</span>
+          <span class="stage-label"><strong>Paso 1 (Antes):</strong> Escoge tus productos</span>
+        </li>
+        <li class="stage-step" data-stage="durante">
+          <span class="stage-num">2</span>
+          <span class="stage-label"><strong>Paso 2 (Durante):</strong> Revisa tu canasta</span>
+        </li>
+        <li class="stage-step" data-stage="despues">
+          <span class="stage-num">3</span>
+          <span class="stage-label"><strong>Paso 3 (Después):</strong> Recibo y repetir</span>
+        </li>
+      </ol>
+    </section>
+
+    <div id="live-announcer" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+    <div id="status-banner" class="status-banner" role="status" aria-live="polite" hidden>
+      <span id="status-message"></span>
+      <button type="button" id="undo-btn" class="btn btn-secondary" hidden>Deshacer último cambio</button>
+    </div>
+
+    <!-- PASO 1: ANTES (Búsqueda simple + Clasificación clara) -->
+    <section class="panel" aria-labelledby="titulo-paso1">
+      <h2 id="titulo-paso1">Paso 1: Busca o elige tus productos de siempre</h2>
+
+      <form class="filter-bar filter-bar-simple" id="filter-form" aria-label="Buscar productos del mercado">
+        <div class="form-group">
+          <label for="buscar-producto">Escribe el nombre del producto</label>
+          <input type="search" id="buscar-producto" name="buscar" placeholder="Ejemplo: manzana, papa, pollo">
+        </div>
+
+        <div class="form-group">
+          <label for="filtro-categoria">Tipo de alimento</label>
+          <select id="filtro-categoria" name="categoria">
+            <option value="todas">Ver todos los alimentos</option>
+            <option value="frutas">Frutas frescas</option>
+            <option value="verduras">Verduras de estación</option>
+            <option value="proteinas">Carnes y huevos</option>
+            <option value="abarrotes">Abarrotes y granos</option>
+          </select>
+        </div>
+
+        <div class="form-group form-actions-end">
+          <button type="button" id="limpiar-filtros" class="btn btn-secondary">Mostrar todo</button>
+        </div>
+      </form>
+
+      <p id="results-count" class="results-count" aria-live="polite"></p>
+      <div id="product-grid" class="product-grid product-grid-senior"></div>
+    </section>
+
+    <!-- PASO 2: DURANTE (Canasta guiada con confirmación clara) -->
+    <section class="panel" aria-labelledby="titulo-paso2">
+      <h2 id="titulo-paso2">Paso 2: Revisa tu canasta y cómo deseas recibirla</h2>
+      <p class="section-hint">Puedes quitar productos o cambiar cantidades con total tranquilidad.</p>
+
+      <ul id="cart-list" class="cart-list" aria-label="Lista de productos elegidos"></ul>
+      <p id="cart-empty-msg" class="muted-text">Todavía no has elegido productos. Pulsa el botón «Agregar a mi canasta» en el Paso 1.</p>
+
+      <div class="cart-summary">
+        <div class="summary-row">
+          <span>Total de tu compra:</span>
+          <strong id="cart-total">S/ 0.00</strong>
+        </div>
+        <button type="button" id="clear-cart-btn" class="btn btn-danger-outline" hidden>Vaciar toda la canasta</button>
+      </div>
+
+      <form id="checkout-form" class="checkout-form" novalidate>
+        <fieldset>
+          <legend>¿Cómo prefieres recibir tu compra?</legend>
+          <div class="radio-group">
+            <label class="radio-option" for="entrega-domicilio">
+              <input type="radio" id="entrega-domicilio" name="modalidad" value="Envío a casa (pago al recibir)" checked>
+              <span>Llevar a mi casa (puedes pagar en efectivo al recibir)</span>
+            </label>
+            <label class="radio-option" for="entrega-recojo">
+              <input type="radio" id="entrega-recojo" name="modalidad" value="Recojo en puesto preferencial">
+              <span>Recoger en el mercado sin hacer cola</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="form-group">
+          <label for="nombre-comprador">Tu nombre completo</label>
+          <input type="text" id="nombre-comprador" name="nombre" required placeholder="Ejemplo: Rosa Paredes" autocomplete="name">
+          <span id="nombre-error" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="telefono-comprador">Tu número de teléfono (para avisarte al llegar)</label>
+          <input type="tel" id="telefono-comprador" name="telefono" required placeholder="Ejemplo: 987654321" autocomplete="tel">
+          <span id="telefono-error" class="field-error" aria-live="polite"></span>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block" id="checkout-btn">Revisar y confirmar mi pedido</button>
+      </form>
+    </section>
+
+    <!-- PASO 3: DESPUÉS -->
+    <section id="post-purchase-section" class="panel post-purchase" aria-labelledby="titulo-paso3" hidden>
+      <h2 id="titulo-paso3">Paso 3: Tu comprobante de compra</h2>
+      <div id="receipt-details" class="receipt-box"></div>
+
+      <div class="rating-box">
+        <p id="rating-label"><strong>¿Te resultó fácil hacer tu pedido hoy?</strong></p>
+        <div class="rating-buttons" role="group" aria-labelledby="rating-label">
+          <button type="button" class="btn btn-outline rating-btn" data-rating="5" aria-pressed="false">Muy fácil</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="3" aria-pressed="false">Más o menos</button>
+          <button type="button" class="btn btn-outline rating-btn" data-rating="1" aria-pressed="false">Necesita ayuda</button>
+        </div>
+        <p id="rating-feedback" class="rating-feedback" aria-live="polite"></p>
+      </div>
+
+      <div class="post-actions">
+        <button type="button" id="repeat-order-btn" class="btn btn-primary btn-lg">Volver a pedir los mismos productos</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Asociación MERCADO VIVO</strong> — Atención amable y cercana todos los días.</p>
+      <p>Teléfono de ayuda: <a href="tel:+51015550190">(01) 555-0190</a> | Diseño accesible WCAG 2.2 AA.</p>
+    </div>
+  </footer>
+
+  <dialog id="confirm-dialog" class="confirm-dialog" aria-labelledby="confirm-title" aria-describedby="confirm-desc">
+    <h3 id="confirm-title">Por favor, confirma tu decisión</h3>
+    <p id="confirm-desc"></p>
+    <div class="dialog-actions">
+      <button type="button" id="confirm-cancel" class="btn btn-secondary">No, volver atrás</button>
+      <button type="button" id="confirm-accept" class="btn btn-primary">Sí, estoy seguro</button>
+    </div>
+  </dialog>
+</body>
+</html>
